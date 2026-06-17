@@ -4,35 +4,36 @@
   --font-display: 'Outfit', sans-serif;
   --font-sans: 'Inter', sans-serif;
   
-  /* HSL Color Palette */
-  --bg-main: #060907;
-  --bg-gradient: radial-gradient(circle at 50% 0%, #0e2418 0%, #060907 100%);
-  --panel-bg: rgba(13, 22, 17, 0.65);
-  --panel-border: rgba(16, 185, 129, 0.15);
-  --panel-border-hover: rgba(16, 185, 129, 0.35);
+  /* High-Contrast Harmonious HSL Color Palette */
+  --bg-main: #040705;
+  --bg-gradient: radial-gradient(circle at 50% 0%, #0c1f14 0%, #040705 100%);
+  --panel-bg: rgba(10, 18, 14, 0.75);
+  --panel-border: rgba(16, 185, 129, 0.18);
+  --panel-border-hover: rgba(16, 185, 129, 0.4);
   
   --primary: #10b981;
-  --primary-glow: rgba(16, 185, 129, 0.4);
-  --primary-dark: #065f46;
+  --primary-glow: rgba(16, 185, 129, 0.45);
+  --primary-dark: #047857;
   --secondary: #34d399;
   --accent: #6ee7b7;
   
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
+  /* Text Contrast - Exceeds WCAG AA ratios */
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
   
-  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
-  --glow-shadow: 0 0 15px rgba(16, 185, 129, 0.25);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --glow-shadow: 0 0 15px rgba(16, 185, 129, 0.3);
   
   /* Category Colors */
-  --color-energy: #3b82f6;
-  --color-energy-glow: rgba(59, 130, 246, 0.3);
-  --color-transport: #f59e0b;
-  --color-transport-glow: rgba(245, 158, 11, 0.3);
-  --color-food: #10b981;
-  --color-food-glow: rgba(16, 185, 129, 0.3);
-  --color-waste: #ec4899;
-  --color-waste-glow: rgba(236, 72, 153, 0.3);
+  --color-energy: #60a5fa;
+  --color-energy-glow: rgba(96, 165, 250, 0.3);
+  --color-transport: #fbbf24;
+  --color-transport-glow: rgba(251, 191, 36, 0.3);
+  --color-food: #34d399;
+  --color-food-glow: rgba(52, 211, 153, 0.3);
+  --color-waste: #f472b6;
+  --color-waste-glow: rgba(244, 114, 182, 0.3);
 }
 
 * {
@@ -51,6 +52,49 @@ body {
   overflow-x: hidden;
 }
 
+/* Accessibility: Keyboard focus visual states */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.badge-item:focus-visible,
+.code-snippet-box:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 4px;
+}
+
+/* Skip to main link for keyboard accessibility */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  background: var(--primary);
+  color: var(--bg-main);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 8px 8px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  z-index: 9999;
+  text-decoration: none;
+  box-shadow: var(--glow-shadow);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Screen reader only utility class */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
 /* App Shell Layout */
 .app-container {
   display: grid;
@@ -61,7 +105,7 @@ body {
 
 /* Sidebar Styling */
 aside {
-  background: rgba(8, 15, 11, 0.85);
+  background: rgba(6, 11, 8, 0.9);
   border-right: 1px solid var(--panel-border);
   backdrop-filter: blur(12px);
   padding: 2.5rem 1.5rem;
@@ -98,7 +142,7 @@ aside {
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.025em;
-  background: linear-gradient(to right, #ffffff, #86efac);
+  background: linear-gradient(to right, #ffffff, #a7f3d0);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -119,7 +163,7 @@ aside {
 .nav-item button {
   width: 100%;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   padding: 0.85rem 1rem;
   border-radius: 8px;
   display: flex;
@@ -140,8 +184,8 @@ aside {
 }
 
 .nav-item.active button {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(16, 185, 129, 0.3);
   color: var(--primary);
   box-shadow: var(--glow-shadow);
 }
@@ -170,7 +214,7 @@ aside {
 }
 
 .avatar {
-  background: linear-gradient(135deg, var(--color-energy), var(--color-waste));
+  background: linear-gradient(135deg, #3b82f6, #ec4899);
   width: 36px;
   height: 36px;
   border-radius: 50%;
@@ -220,7 +264,7 @@ header h2 {
 
 .streak-pill {
   background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  border: 1px solid rgba(245, 158, 11, 0.3);
   color: var(--color-transport);
   padding: 0.5rem 1rem;
   border-radius: 50px;
@@ -234,7 +278,7 @@ header h2 {
 
 .points-pill {
   background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  border: 1px solid rgba(16, 185, 129, 0.3);
   color: var(--primary);
   padding: 0.5rem 1rem;
   border-radius: 50px;
@@ -262,7 +306,7 @@ header h2 {
     grid-template-columns: 1fr;
   }
   aside {
-    display: none; /* Mobile menu solution if needed, or sidebar responsive toggles */
+    display: none; 
   }
 }
 
@@ -417,7 +461,7 @@ header h2 {
 .tab-btn {
   flex: 1;
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   padding: 0.6rem;
   border-radius: 6px;
   color: var(--text-secondary);
@@ -439,7 +483,7 @@ header h2 {
 .tab-btn.active {
   background: rgba(255, 255, 255, 0.07);
   color: var(--primary);
-  border: 1px solid rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
 .tracker-pane {
@@ -669,7 +713,7 @@ select.form-control {
 
 .challenge-reward {
   background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(16, 185, 129, 0.25);
   color: var(--secondary);
   padding: 0.25rem 0.5rem;
   border-radius: 6px;
@@ -704,6 +748,7 @@ select.form-control {
 
 .range-slider {
   -webkit-appearance: none;
+  appearance: none;
   width: 100%;
   height: 6px;
   border-radius: 5px;
@@ -750,13 +795,14 @@ select.form-control {
   opacity: 0.4;
   filter: grayscale(100%);
   transition: all 0.4s ease;
+  cursor: pointer;
 }
 
 .badge-item.unlocked {
   opacity: 1;
   filter: grayscale(0);
   background: rgba(16, 185, 129, 0.04);
-  border-color: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.2);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 
@@ -910,4 +956,33 @@ select.form-control {
   font-size: 0.75rem;
   color: var(--text-secondary);
   font-weight: 500;
+}
+
+/* Accessibility: Print stylesheet overrides */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12pt;
+  }
+  aside, header, .badge-pill-container, .tracker-tabs, .btn-submit, .gcp-guide-card {
+    display: none !important;
+  }
+  .app-container {
+    grid-template-columns: 1fr !important;
+  }
+  main {
+    padding: 0 !important;
+    height: auto !important;
+  }
+  .card {
+    background: none !important;
+    border: 1px solid #666666 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+  .donut-chart-svg {
+    border: 1px solid #ccc;
+  }
 }
