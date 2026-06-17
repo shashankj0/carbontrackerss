@@ -1,0 +1,32 @@
+steps:
+  # Step 1: Build Docker Container Image
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'build', 
+      '-t', 'us-central1-docker.pkg.dev/$PROJECT_ID/eco-registry/carbon-tracker:$COMMIT_SHA',
+      '.'
+    ]
+
+  # Step 2: Push Image to GCP Artifact Registry
+  - name: 'gcr.io/cloud-builders/docker'
+    args: [
+      'push', 
+      'us-central1-docker.pkg.dev/$PROJECT_ID/eco-registry/carbon-tracker:$COMMIT_SHA'
+    ]
+
+  # Step 3: Deploy Service to GCP Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args: [
+      'run', 'deploy', 'carbon-tracker',
+      '--image', 'us-central1-docker.pkg.dev/$PROJECT_ID/eco-registry/carbon-tracker:$COMMIT_SHA',
+      '--region', 'us-central1',
+      '--platform', 'managed',
+      '--allow-unauthenticated'
+    ]
+
+images:
+  - 'us-central1-docker.pkg.dev/$PROJECT_ID/eco-registry/carbon-tracker:$COMMIT_SHA'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
