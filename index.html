@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self';">
   <meta name="description" content="EcoSphere Premium - State-of-the-art calculator to track, simulate, and offset your carbon footprint.">
   <title>EcoSphere Premium - Carbon Footprint Tracker</title>
   <link rel="stylesheet" href="index.css">
@@ -104,7 +105,7 @@
             <span class="kpi-value" id="kpi-eco-level" aria-live="polite">Level 2</span>
             <span class="kpi-label" id="lbl-level-status">Rank: Explorer</span>
             <div class="progress-bar-container" aria-label="Level progress bar">
-              <div class="progress-bar-fill" id="kpi-level-progress" style="width: 45%;"></div>
+              <div class="progress-bar-fill" id="kpi-level-progress"></div>
             </div>
           </div>
           <div class="kpi-card kpi-net" role="status">
@@ -141,10 +142,10 @@
               </div>
             </div>
             <div class="chart-legend" aria-label="Emissions Category Legend">
-              <div class="legend-item"><div class="legend-color" style="background: var(--color-energy);" aria-hidden="true"></div>Energy: <span id="lbl-legend-energy">0%</span></div>
-              <div class="legend-item"><div class="legend-color" style="background: var(--color-transport);" aria-hidden="true"></div>Transport: <span id="lbl-legend-transport">0%</span></div>
-              <div class="legend-item"><div class="legend-color" style="background: var(--color-food);" aria-hidden="true"></div>Food/Diet: <span id="lbl-legend-food">0%</span></div>
-              <div class="legend-item"><div class="legend-color" style="background: var(--color-waste);" aria-hidden="true"></div>Waste/Shop: <span id="lbl-legend-waste">0%</span></div>
+              <div class="legend-item"><div class="legend-color legend-energy" aria-hidden="true"></div>Energy: <span id="lbl-legend-energy">0%</span></div>
+              <div class="legend-item"><div class="legend-color legend-transport" aria-hidden="true"></div>Transport: <span id="lbl-legend-transport">0%</span></div>
+              <div class="legend-item"><div class="legend-color legend-food" aria-hidden="true"></div>Food/Diet: <span id="lbl-legend-food">0%</span></div>
+              <div class="legend-item"><div class="legend-color legend-waste" aria-hidden="true"></div>Waste/Shop: <span id="lbl-legend-waste">0%</span></div>
             </div>
           </div>
           
@@ -154,7 +155,7 @@
               <span>Personalized Eco Insights</span>
               <span aria-hidden="true">💡</span>
             </div>
-            <div id="dashboard-insights-list" style="display:flex; flex-direction:column; gap:1rem;" role="region" aria-live="polite" aria-label="Dynamic Eco Insights Feed">
+            <div id="dashboard-insights-list" class="insights-list" role="region" aria-live="polite" aria-label="Dynamic Eco Insights Feed">
               <!-- Dynamic content injected here -->
             </div>
           </div>
@@ -164,7 +165,7 @@
       <!-- ================= PANE: TRACKER FORMS ================= -->
       <section id="pane-track" class="view-pane" role="region" aria-labelledby="lbl-track-heading">
         <h3 class="sr-only" id="lbl-track-heading">Track Habits Form</h3>
-        <div class="card" style="max-width: 800px; margin: 0 auto;">
+        <div class="card card-centered">
           <div class="card-title">
             <span>Log Habits & Household Quantities</span>
             <span aria-hidden="true">📝</span>
@@ -303,7 +304,7 @@
               <span>What-If Carbon Reduction Projection</span>
               <span aria-hidden="true">🎛️</span>
             </div>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            <p class="card-subtitle">
               Simulate actions before committing to them. Slide to model footprint changes.
             </p>
             
@@ -360,27 +361,27 @@
             </div>
             <div class="sim-graphic-box" aria-hidden="true">
               <div class="sim-bar-col">
-                <div class="sim-bar" id="bar-current-footprint" style="height: 100px;"></div>
+                <div class="sim-bar" id="bar-current-footprint"></div>
                 <div class="sim-bar-lbl">Current</div>
               </div>
               <div class="sim-bar-col">
-                <div class="sim-bar sim-projected" id="bar-projected-footprint" style="height: 100px;"></div>
+                <div class="sim-bar sim-projected" id="bar-projected-footprint"></div>
                 <div class="sim-bar-lbl">Simulated</div>
               </div>
             </div>
             
-            <div style="margin-top: 2rem; width: 100%; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem;">
-              <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem;">
-                <span style="font-size:0.85rem; color:var(--text-secondary);">Current Footprint:</span>
-                <span style="font-size:0.9rem; font-weight:700;" id="sim-txt-current" aria-live="polite">0.00 Tons</span>
+            <div class="sim-summary-container">
+              <div class="flex-justify-between mb-2">
+                <span class="text-sm-muted">Current Footprint:</span>
+                <span class="text-md-bold" id="sim-txt-current" aria-live="polite">0.00 Tons</span>
               </div>
-              <div style="display:flex; justify-content:space-between; margin-bottom: 0.5rem;">
-                <span style="font-size:0.85rem; color:var(--text-secondary);">Projected Footprint:</span>
-                <span style="font-size:0.9rem; font-weight:700; color:var(--color-energy);" id="sim-txt-projected" aria-live="polite">0.00 Tons</span>
+              <div class="flex-justify-between mb-2">
+                <span class="text-sm-muted">Projected Footprint:</span>
+                <span class="text-md-bold text-energy" id="sim-txt-projected" aria-live="polite">0.00 Tons</span>
               </div>
-              <div style="display:flex; justify-content:space-between; border-top: 1px dashed rgba(255,255,255,0.1); padding-top:0.5rem; margin-top:0.5rem;">
-                <span style="font-size:0.85rem; font-weight:600;">Carbon Saved:</span>
-                <span style="font-size:1rem; font-weight:700; color:var(--primary);" id="sim-txt-saved" aria-live="polite">0.00 Tons (0%)</span>
+              <div class="sim-total-row">
+                <span class="text-sm-semibold">Carbon Saved:</span>
+                <span class="text-lg-bold text-primary" id="sim-txt-saved" aria-live="polite">0.00 Tons (0%)</span>
               </div>
             </div>
           </div>
@@ -397,7 +398,7 @@
               <span>Carbon Offsetting Mitigations</span>
               <span aria-hidden="true">🌳</span>
             </div>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            <p class="card-subtitle">
               Fund local offsets or modify physical spaces to absorb carbon emissions.
             </p>
             
@@ -436,31 +437,31 @@
           </div>
           
           <!-- Sequestration Summary Card -->
-          <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;" role="status" aria-label="Offsets Balance Sheet">
+          <div class="card card-flex-col" role="status" aria-label="Offsets Balance Sheet">
             <div>
               <div class="card-title">
                 <span>Offset Sequestration Ledger</span>
                 <span aria-hidden="true">⚖️</span>
               </div>
-              <div style="display:flex; flex-direction:column; gap:1rem; margin-top: 1.5rem;">
-                <div style="display:flex; justify-content:space-between;">
-                  <span style="font-size: 0.9rem; color:var(--text-secondary);">Total Annual Emissions:</span>
-                  <span style="font-weight: 600;" id="offset-txt-gross" aria-live="polite">0.00 Tons</span>
+              <div class="flex-col-gap mt-6">
+                <div class="flex-justify-between">
+                  <span class="text-md-muted">Total Annual Emissions:</span>
+                  <span class="font-bold" id="offset-txt-gross" aria-live="polite">0.00 Tons</span>
                 </div>
-                <div style="display:flex; justify-content:space-between; color: var(--primary);">
-                  <span style="font-size: 0.9rem;">Sequestration Offsets:</span>
-                  <span style="font-weight: 700;" id="offset-txt-deducted" aria-live="polite">-0.00 Tons</span>
+                <div class="flex-justify-between text-primary">
+                  <span class="text-md">Sequestration Offsets:</span>
+                  <span class="font-bold" id="offset-txt-deducted" aria-live="polite">-0.00 Tons</span>
                 </div>
-                <div style="border-top:1px solid rgba(255,255,255,0.05); padding-top:1rem; display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-size: 1rem; font-weight:600;">Net Balance Score:</span>
-                  <span style="font-size: 1.5rem; font-weight:800;" id="offset-txt-net" aria-live="polite">0.00 Tons</span>
+                <div class="ledger-total-row">
+                  <span class="text-lg-semibold">Net Balance Score:</span>
+                  <span class="text-2xl-black" id="offset-txt-net" aria-live="polite">0.00 Tons</span>
                 </div>
               </div>
             </div>
             
             <!-- Carbon Neutral Indicator Box -->
-            <div class="insight-box" id="carbon-neutral-indicator" style="margin-top:2rem; background:rgba(239,68,68,0.04); border-color:rgba(239,68,68,0.15); color:#f87171;" role="region" aria-live="polite">
-              <div class="insight-icon" style="background:rgba(239,68,68,0.1); color:#f87171;" id="neutral-status-icon">⚠️</div>
+            <div class="insight-box carbon-neutral-danger" id="carbon-neutral-indicator" role="region" aria-live="polite">
+              <div class="insight-icon" id="neutral-status-icon">⚠️</div>
               <div class="insight-content">
                 <h5 id="neutral-status-header">Not Carbon Neutral</h5>
                 <p id="neutral-status-desc">Use the sliders to plant trees, install solar panels or buy credits to neutralize your footprint!</p>
@@ -485,7 +486,7 @@
               <div class="challenge-item">
                 <div class="challenge-info">
                   <label class="chk-container">
-                    <input type="checkbox" id="chk-challenge-1" data-challenge-id="1" data-reward="40">
+                    <input type="checkbox" id="chk-challenge-1" data-challenge-id="1" data-reward="40" aria-label="Toggle Meatless Monday Challenge">
                     <span class="checkmark"></span>
                   </label>
                   <div class="challenge-text">
@@ -500,7 +501,7 @@
               <div class="challenge-item">
                 <div class="challenge-info">
                   <label class="chk-container">
-                    <input type="checkbox" id="chk-challenge-2" data-challenge-id="2" data-reward="60">
+                    <input type="checkbox" id="chk-challenge-2" data-challenge-id="2" data-reward="60" aria-label="Toggle Eco Commuter Challenge">
                     <span class="checkmark"></span>
                   </label>
                   <div class="challenge-text">
@@ -515,7 +516,7 @@
               <div class="challenge-item">
                 <div class="challenge-info">
                   <label class="chk-container">
-                    <input type="checkbox" id="chk-challenge-3" data-challenge-id="3" data-reward="30">
+                    <input type="checkbox" id="chk-challenge-3" data-challenge-id="3" data-reward="30" aria-label="Toggle Digital Power-Down Challenge">
                     <span class="checkmark"></span>
                   </label>
                   <div class="challenge-text">
@@ -530,7 +531,7 @@
               <div class="challenge-item">
                 <div class="challenge-info">
                   <label class="chk-container">
-                    <input type="checkbox" id="chk-challenge-4" data-challenge-id="4" data-reward="50">
+                    <input type="checkbox" id="chk-challenge-4" data-challenge-id="4" data-reward="50" aria-label="Toggle Waste Eliminator Challenge">
                     <span class="checkmark"></span>
                   </label>
                   <div class="challenge-text">
@@ -549,7 +550,7 @@
               <span>Eco Badge Achievements Gallery</span>
               <span aria-hidden="true">🏅</span>
             </div>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+            <p class="card-subtitle">
               Complete trackers and clear challenges to unlock these rare collector badges!
             </p>
             

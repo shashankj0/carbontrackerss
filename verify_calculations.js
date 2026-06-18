@@ -1,5 +1,7 @@
 // Node.js Verification script for EcoSphere Carbon Footprint Calculations
 
+'use strict';
+
 const testState = {
   electricity: 250, // kWh/month
   heating: 100, // kWh/month
@@ -28,8 +30,12 @@ function runTest() {
   
   // 1. Energy
   let tariffMult = 1.0;
-  if (testState.energyTariff === 'partial') tariffMult = 0.5;
-  if (testState.energyTariff === 'clean') tariffMult = 0.0;
+  if (testState.energyTariff === 'partial') {
+    tariffMult = 0.5;
+  }
+  if (testState.energyTariff === 'clean') {
+    tariffMult = 0.0;
+  }
   const energyElectricityCarbon = (testState.electricity * 0.4 * 12 * tariffMult) / 1000;
   const energyHeatingCarbon = (testState.heating * 0.2 * 12) / 1000;
   const energyTotal = energyElectricityCarbon + energyHeatingCarbon;
@@ -39,9 +45,15 @@ function runTest() {
 
   // 2. Transport
   let carEmissionsFactor = 0.18;
-  if (testState.carType === 'diesel') carEmissionsFactor = 0.17;
-  if (testState.carType === 'hybrid') carEmissionsFactor = 0.09;
-  if (testState.carType === 'ev') carEmissionsFactor = 0.03;
+  if (testState.carType === 'diesel') {
+    carEmissionsFactor = 0.17;
+  }
+  if (testState.carType === 'hybrid') {
+    carEmissionsFactor = 0.09;
+  }
+  if (testState.carType === 'ev') {
+    carEmissionsFactor = 0.03;
+  }
   
   const transportCarCarbon = (testState.carDistance * carEmissionsFactor * 12) / 1000;
   const transportTransitCarbon = (testState.transitDistance * 0.04 * 12) / 1000;
@@ -54,26 +66,44 @@ function runTest() {
 
   // 3. Diet
   let dietBase = 1.7;
-  if (testState.diet === 'meat-heavy') dietBase = 2.5;
-  if (testState.diet === 'vegetarian') dietBase = 1.2;
-  if (testState.diet === 'vegan') dietBase = 0.9;
+  if (testState.diet === 'meat-heavy') {
+    dietBase = 2.5;
+  }
+  if (testState.diet === 'vegetarian') {
+    dietBase = 1.2;
+  }
+  if (testState.diet === 'vegan') {
+    dietBase = 0.9;
+  }
   
   let foodOriginBonus = 0.0;
-  if (testState.foodSource === 'imported') foodOriginBonus = 0.3;
-  if (testState.foodSource === 'local') foodOriginBonus = -0.2;
+  if (testState.foodSource === 'imported') {
+    foodOriginBonus = 0.3;
+  }
+  if (testState.foodSource === 'local') {
+    foodOriginBonus = -0.2;
+  }
   
   const foodTotal = Math.max(0.2, dietBase + foodOriginBonus);
   console.log(`\n3. Diet & Origin Emissions: ${foodTotal.toFixed(3)} Tons CO2e/yr`);
 
   // 4. Waste & Consumption
   let recyclingMult = 0.8;
-  if (testState.recycling === 'none') recyclingMult = 1.0;
-  if (testState.recycling === 'advanced') recyclingMult = 0.5;
+  if (testState.recycling === 'none') {
+    recyclingMult = 1.0;
+  }
+  if (testState.recycling === 'advanced') {
+    recyclingMult = 0.5;
+  }
   const wasteCarbon = (testState.wasteWeekly * 52 * 0.5 * recyclingMult) / 1000;
   
   let shoppingBase = 0.6;
-  if (testState.shoppingHabits === 'heavy') shoppingBase = 1.5;
-  if (testState.shoppingHabits === 'minimalist') shoppingBase = 0.15;
+  if (testState.shoppingHabits === 'heavy') {
+    shoppingBase = 1.5;
+  }
+  if (testState.shoppingHabits === 'minimalist') {
+    shoppingBase = 0.15;
+  }
   const wasteTotal = wasteCarbon + shoppingBase;
   console.log(`\n4. Waste & Purchasing Emissions: ${wasteTotal.toFixed(3)} Tons CO2e/yr`);
 

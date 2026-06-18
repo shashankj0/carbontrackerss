@@ -2,6 +2,8 @@
  * @fileoverview Automated Jest tests for EcoSphere carbon calculation engine
  */
 
+'use strict';
+
 const {
   calculateEnergy,
   calculateTransport,
@@ -36,11 +38,16 @@ describe('EcoSphere Carbon Calculation Engine tests', () => {
     expect(calculateTransport(800, 'petrol', 150, 15)).toBeCloseTo(3.3, 3);
     
     // EV vehicle type (0.03 factor)
-    // Car: (800 * 0.03 * 12) / 1000 = 0.288 Tons
-    // Transit: 0.072 Tons
-    // Flights: 1.500 Tons
-    // Total = 1.860 Tons
     expect(calculateTransport(800, 'ev', 150, 15)).toBeCloseTo(1.86, 3);
+
+    // Diesel vehicle type (0.17 factor)
+    expect(calculateTransport(1000, 'diesel', 0, 0)).toBeCloseTo(2.04, 3);
+
+    // Hybrid vehicle type (0.09 factor)
+    expect(calculateTransport(1000, 'hybrid', 0, 0)).toBeCloseTo(1.08, 3);
+
+    // Default/invalid vehicle type (should fall back to 0.18)
+    expect(calculateTransport(1000, 'invalid_type', 0, 0)).toBeCloseTo(2.16, 3);
 
     // zero values
     expect(calculateTransport(0, 'petrol', 0, 0)).toBe(0);
@@ -55,6 +62,12 @@ describe('EcoSphere Carbon Calculation Engine tests', () => {
     
     // meat-heavy (2.5 Tons base), imported (+0.3) -> 2.8 Tons
     expect(calculateDiet('meat-heavy', 'imported')).toBeCloseTo(2.8, 3);
+
+    // vegetarian (1.2 Tons base)
+    expect(calculateDiet('vegetarian', 'mixed')).toBeCloseTo(1.2, 3);
+
+    // default/invalid diet (should fall back to average 1.7)
+    expect(calculateDiet('invalid_diet', 'mixed')).toBeCloseTo(1.7, 3);
   });
 
   test('Waste calculations by recycling rate and consumption profiles', () => {
@@ -69,6 +82,18 @@ describe('EcoSphere Carbon Calculation Engine tests', () => {
     // shopping: 0.15 Tons
     // Total = 0.345 Tons
     expect(calculateWaste(15, 'advanced', 'minimalist')).toBeCloseTo(0.345, 3);
+
+    // recycling 'none' (1.0 multiplier)
+    expect(calculateWaste(10, 'none', 'moderate')).toBeCloseTo(0.86, 3);
+
+    // heavy shopping habits (1.5 base)
+    expect(calculateWaste(10, 'basic', 'heavy')).toBeCloseTo(1.708, 3);
+
+    // default/invalid recycling (should fall back to basic 0.8 multiplier)
+    expect(calculateWaste(10, 'invalid_recycling', 'moderate')).toBeCloseTo(0.808, 3);
+
+    // default/invalid shopping (should fall back to moderate 0.6 base)
+    expect(calculateWaste(10, 'basic', 'invalid_shopping')).toBeCloseTo(0.808, 3);
   });
 
   test('Offset calculations by trees, solar panels, and carbon credits', () => {

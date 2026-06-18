@@ -475,20 +475,20 @@ function calculateFootprint(event) {
     event.preventDefault();
   }
   
-  // Parse inputs
-  state.electricity = parseFloat(DOM.inputElectricity.value) || 0;
-  state.heating = parseFloat(DOM.inputHeating.value) || 0;
+  // Parse inputs with sanitization
+  state.electricity = Math.max(0, parseFloat(DOM.inputElectricity.value) || 0);
+  state.heating = Math.max(0, parseFloat(DOM.inputHeating.value) || 0);
   state.energyTariff = DOM.selectEnergySource.value;
   
-  state.carDistance = parseFloat(DOM.inputCarDistance.value) || 0;
+  state.carDistance = Math.max(0, parseFloat(DOM.inputCarDistance.value) || 0);
   state.carType = DOM.selectCarType.value;
-  state.transitDistance = parseFloat(DOM.inputTransitDistance.value) || 0;
-  state.flightHours = parseFloat(DOM.inputFlightHours.value) || 0;
+  state.transitDistance = Math.max(0, parseFloat(DOM.inputTransitDistance.value) || 0);
+  state.flightHours = Math.max(0, parseFloat(DOM.inputFlightHours.value) || 0);
   
   state.diet = DOM.selectDiet.value;
   state.foodSource = DOM.selectFoodSource.value;
   
-  state.wasteWeekly = parseFloat(DOM.inputWasteOutput.value) || 0;
+  state.wasteWeekly = Math.max(0, parseFloat(DOM.inputWasteOutput.value) || 0);
   state.recycling = DOM.selectRecycling.value;
   state.shoppingHabits = DOM.selectConsumption.value;
   
@@ -501,11 +501,11 @@ function calculateFootprint(event) {
   // Alert visual success
   const oldText = DOM.btnSubmitTracker.textContent;
   DOM.btnSubmitTracker.textContent = '✓ Scores Calculated & Saved!';
-  DOM.btnSubmitTracker.style.background = 'linear-gradient(135deg, #047857, #10b981)';
+  DOM.btnSubmitTracker.classList.add('submit-success');
   
   setTimeout(() => {
     DOM.btnSubmitTracker.textContent = oldText;
-    DOM.btnSubmitTracker.style.background = '';
+    DOM.btnSubmitTracker.classList.remove('submit-success');
     switchView('dashboard');
   }, 1200);
 }
@@ -631,22 +631,16 @@ function recalculateAll() {
   // Neutrality states color indicator
   if (DOM.carbonNeutralIndicator) {
     if (netFootprint <= 0) {
-      DOM.carbonNeutralIndicator.style.background = 'rgba(16, 185, 129, 0.05)';
-      DOM.carbonNeutralIndicator.style.borderColor = 'var(--panel-border-hover)';
-      DOM.carbonNeutralIndicator.style.color = '#34d399';
+      DOM.carbonNeutralIndicator.classList.remove('carbon-neutral-danger');
+      DOM.carbonNeutralIndicator.classList.add('carbon-neutral-success');
       DOM.neutralStatusHeader.textContent = 'Carbon Neutral Achieved!';
       DOM.neutralStatusIcon.textContent = '🏆';
-      DOM.neutralStatusIcon.style.color = 'var(--primary)';
-      DOM.neutralStatusIcon.style.background = 'rgba(16,185,129,0.1)';
       DOM.neutralStatusDesc.textContent = 'Amazing work! Your carbon sequestered matches or exceeds your gross annual carbon footprint.';
     } else {
-      DOM.carbonNeutralIndicator.style.background = 'rgba(239, 68, 68, 0.04)';
-      DOM.carbonNeutralIndicator.style.borderColor = 'rgba(239, 68, 68, 0.15)';
-      DOM.carbonNeutralIndicator.style.color = '#f87171';
+      DOM.carbonNeutralIndicator.classList.remove('carbon-neutral-success');
+      DOM.carbonNeutralIndicator.classList.add('carbon-neutral-danger');
       DOM.neutralStatusHeader.textContent = 'Not Carbon Neutral';
       DOM.neutralStatusIcon.textContent = '⚠️';
-      DOM.neutralStatusIcon.style.color = '#f87171';
-      DOM.neutralStatusIcon.style.background = 'rgba(239,68,68,0.1)';
       DOM.neutralStatusDesc.textContent = `You need to offset another ${netFootprint.toFixed(2)} tons of carbon per year to reach Net Zero.`;
     }
   }
@@ -726,13 +720,17 @@ function updateLevelAndPoints() {
 // Dynamic Action Recommendation generator - optimized for security using Node elements
 function generateEcoInsights(energy, transport, food, waste) {
   if (!DOM.dashboardInsightsList) { return; }
-  DOM.dashboardInsightsList.innerHTML = ''; 
+  
+  // Safe clear loop
+  while (DOM.dashboardInsightsList.firstChild) {
+    DOM.dashboardInsightsList.removeChild(DOM.dashboardInsightsList.firstChild);
+  }
   
   const categories = [
-    { name: 'Home Energy', value: energy, icon: '⚡', color: 'var(--color-energy)', text: 'Your energy footprint is significant. Consider shifting to standard heat-pumps, installing residential solar panels, or subscribing to green electricity plans.' },
-    { name: 'Transportation', value: transport, icon: '🚗', color: 'var(--color-transport)', text: 'Vehicular travel and flight hours make up a major portion of your output. Try cycling for local errands or exploring train alternatives for regional flights.' },
-    { name: 'Food & Diet', value: food, icon: '🥗', color: 'var(--color-food)', text: 'Your nutrition emissions are high. Opting for plant-based dishes or local, seasonal harvests can reduce emissions dramatically.' },
-    { name: 'Shopping & Waste', value: waste, icon: '🗑️', color: 'var(--color-waste)', text: 'Refuse creation and buying patterns are contributing to carbon load. Shift to compost collection and prioritize circular clothing brands.' }
+    { name: 'Home Energy', value: energy, icon: '⚡', className: 'insight-box-energy', text: 'Your energy footprint is significant. Consider shifting to standard heat-pumps, installing residential solar panels, or subscribing to green electricity plans.' },
+    { name: 'Transportation', value: transport, icon: '🚗', className: 'insight-box-transport', text: 'Vehicular travel and flight hours make up a major portion of your output. Try cycling for local errands or exploring train alternatives for regional flights.' },
+    { name: 'Food & Diet', value: food, icon: '🥗', className: 'insight-box-food', text: 'Your nutrition emissions are high. Opting for plant-based dishes or local, seasonal harvests can reduce emissions dramatically.' },
+    { name: 'Shopping & Waste', value: waste, icon: '🗑️', className: 'insight-box-waste', text: 'Refuse creation and buying patterns are contributing to carbon load. Shift to compost collection and prioritize circular clothing brands.' }
   ];
   
   categories.sort((a, b) => b.value - a.value);
@@ -744,13 +742,10 @@ function generateEcoInsights(energy, transport, food, waste) {
     
     // Create elements securely to pass DOM XSS validation checks
     const box = document.createElement('div');
-    box.className = 'insight-box';
-    box.style.borderColor = cat.color + '33';
+    box.className = `insight-box ${cat.className}`;
     
     const iconDiv = document.createElement('div');
     iconDiv.className = 'insight-icon';
-    iconDiv.style.backgroundColor = cat.color + '15';
-    iconDiv.style.color = cat.color;
     iconDiv.textContent = cat.icon;
     
     const content = document.createElement('div');
@@ -773,13 +768,10 @@ function generateEcoInsights(energy, transport, food, waste) {
   
   if (insightsAdded === 0) {
     const box = document.createElement('div');
-    box.className = 'insight-box';
-    box.style.borderColor = 'var(--panel-border-hover)';
+    box.className = 'insight-box carbon-neutral-success';
     
     const iconDiv = document.createElement('div');
     iconDiv.className = 'insight-icon';
-    iconDiv.style.backgroundColor = 'rgba(16,185,129,0.1)';
-    iconDiv.style.color = 'var(--primary)';
     iconDiv.textContent = '🌍';
     
     const content = document.createElement('div');
@@ -803,10 +795,10 @@ function generateEcoInsights(energy, transport, food, waste) {
 function runSimulation() {
   if (!DOM.sliderSimEnergy) { return; }
   
-  const valSimEnergy = parseFloat(DOM.sliderSimEnergy.value) || 0;
-  const valSimTransit = parseFloat(DOM.sliderSimTransit.value) || 0;
-  const valSimDiet = parseInt(DOM.sliderSimDiet.value, 10) || 0;
-  const valSimFlights = parseFloat(DOM.sliderSimFlights.value) || 0;
+  const valSimEnergy = Math.max(0, parseFloat(DOM.sliderSimEnergy.value) || 0);
+  const valSimTransit = Math.max(0, parseFloat(DOM.sliderSimTransit.value) || 0);
+  const valSimDiet = Math.max(0, parseInt(DOM.sliderSimDiet.value, 10) || 0);
+  const valSimFlights = Math.max(0, parseFloat(DOM.sliderSimFlights.value) || 0);
   
   // Calculate baseline metrics
   const curEnergy = calculateEnergy(state.electricity, state.heating, state.energyTariff);
@@ -892,9 +884,9 @@ function runSimulation() {
 // Offsets updating
 function updateOffsets() {
   if (!DOM.sliderOffsetTrees) { return; }
-  state.treesPlanted = parseInt(DOM.sliderOffsetTrees.value, 10) || 0;
-  state.solarPanels = parseInt(DOM.sliderOffsetSolar.value, 10) || 0;
-  state.carbonCredits = parseInt(DOM.sliderOffsetCredits.value, 10) || 0;
+  state.treesPlanted = Math.max(0, parseInt(DOM.sliderOffsetTrees.value, 10) || 0);
+  state.solarPanels = Math.max(0, parseInt(DOM.sliderOffsetSolar.value, 10) || 0);
+  state.carbonCredits = Math.max(0, parseInt(DOM.sliderOffsetCredits.value, 10) || 0);
   
   DOM.lblOffsetTrees.textContent = `${state.treesPlanted} Trees`;
   DOM.lblOffsetSolar.textContent = `${state.solarPanels} Panels`;

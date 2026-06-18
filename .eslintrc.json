@@ -17,5 +17,13 @@
     "curly": ["error", "all"],
     "no-var": "error",
     "prefer-const": "error"
-  }
+  },
+  "overrides": [
+    {
+      "files": ["tests/**/*.test.js"],
+      "env": {
+        "jest": true
+      }
+    }
+  ]
 }

@@ -2,6 +2,8 @@
  * EcoSphere Service Worker - Enables PWA caching and offline mode
  */
 
+'use strict';
+
 const CACHE_NAME = 'ecosphere-cache-v1';
 const ASSETS = [
   '/',
